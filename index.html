@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A playful, local-only NLP simulator for Class 5–8 students."
+    />
+    <title>NLP Lab: How AI Understands Text</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NLP Lab home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span>
+          <strong>NLP Lab</strong>
+          <small>How AI Understands Text</small>
+        </span>
+      </a>
+      <div class="privacy-badge" title="Your sentence is analyzed only in this browser">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        Local &amp; private
+      </div>
+    </header>
+
+    <main class="lab-shell">
+      <section class="input-panel panel" aria-labelledby="input-title">
+        <div class="panel-heading">
+          <span class="eyebrow"><span>01</span> Your words</span>
+          <h1 id="input-title">Choose or type a sentence</h1>
+          <p>Pick an example, or surprise the AI with your own idea.</p>
+        </div>
+
+        <div class="example-list" aria-label="Example sentences">
+          <button class="example-card selected" type="button" data-sentence="I love mango ice cream.">
+            <span class="example-icon mango" aria-hidden="true">♥</span>
+            <span>I love mango ice cream.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="Book a train ticket for Delhi tomorrow.">
+            <span class="example-icon train" aria-hidden="true">↗</span>
+            <span>Book a train ticket for Delhi tomorrow.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="The dog is sleeping under the table.">
+            <span class="example-icon dog" aria-hidden="true">●</span>
+            <span>The dog is sleeping under the table.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="I am angry because my toy broke.">
+            <span class="example-icon angry" aria-hidden="true">!</span>
+            <span>I am angry because my toy broke.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="Can you remind me to call Mom at 7 pm?">
+            <span class="example-icon clock" aria-hidden="true">7</span>
+            <span>Can you remind me to call Mom at 7 pm?</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="The cricket bat is on the chair.">
+            <span class="example-icon cricket" aria-hidden="true">◆</span>
+            <span>The cricket bat is on the chair.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="The bat flew near the tree.">
+            <span class="example-icon bat" aria-hidden="true">⌁</span>
+            <span>The bat flew near the tree.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="Please play soft music.">
+            <span class="example-icon music" aria-hidden="true">♪</span>
+            <span>Please play soft music.</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="What is the weather in Mumbai today?">
+            <span class="example-icon weather" aria-hidden="true">☀</span>
+            <span>What is the weather in Mumbai today?</span>
+          </button>
+          <button class="example-card" type="button" data-sentence="My sister is reading a storybook.">
+            <span class="example-icon story" aria-hidden="true">B</span>
+            <span>My sister is reading a storybook.</span>
+          </button>
+        </div>
+
+        <div class="or-divider"><span>or type your own</span></div>
+
+        <div class="composer">
+          <label for="sentence-input">Your sentence</label>
+          <textarea
+            id="sentence-input"
+            maxlength="200"
+            rows="4"
+            spellcheck="true"
+            placeholder="Try: My robot danced in the rain!"
+          >I love mango ice cream.</textarea>
+          <span class="character-count" aria-live="polite"><b id="char-count">23</b>/200</span>
+        </div>
+
+        <div class="button-row">
+          <button class="run-button" id="run-button" type="button">
+            <span class="run-spark" aria-hidden="true">✦</span>
+            Run AI
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </button>
+          <button class="clear-button" id="clear-button" type="button" aria-label="Clear sentence and results">
+            Clear
+          </button>
+        </div>
+        <p class="safety-note">
+          <span aria-hidden="true">◇</span>
+          Kid Safety Gate checks every sentence first.
+        </p>
+      </section>
+
+      <section class="play-panel panel" aria-labelledby="play-title">
+        <div class="play-header">
+          <div>
+            <span class="eyebrow"><span>02</span> AI workbench</span>
+            <h2 id="play-title">Inside the learning machine</h2>
+          </div>
+          <div class="machine-status ready" id="machine-status">
+            <i aria-hidden="true"></i>
+            <span>Ready</span>
+          </div>
+        </div>
+
+        <div class="sentence-display" id="sentence-display" aria-live="polite">
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>Press <strong>Run AI</strong> to watch this sentence travel through the machine.</p>
+        </div>
+
+        <div class="safety-block" id="safety-block" role="alert" hidden>
+          <div class="shield-icon" aria-hidden="true">✓</div>
+          <span>Kid Safety Gate</span>
+          <h3>Safety first—let’s try another idea</h3>
+          <p id="safety-main-message">This sentence is not safe for classroom learning. Try writing about school, friends, animals, food, travel, games, or nature.</p>
+          <p class="safety-detail" id="safety-detail-message" hidden></p>
+          <button class="try-again-button" id="try-again-button" type="button">Try another sentence</button>
+          <small>Your typed sentence is not stored.</small>
+        </div>
+
+        <div class="pipeline" id="pipeline" aria-label="Six steps AI uses to understand text">
+          <article class="pipeline-step" data-step="tokenize">
+            <div class="step-rail">
+              <span class="step-number">1</span>
+              <i></i>
+            </div>
+            <div class="step-card">
+              <div class="step-title">
+                <span class="step-icon tokenize-icon" aria-hidden="true">A|B</span>
+                <div><h3>Tokenize</h3><p>Break it into word-sized pieces</p></div>
+                <span class="step-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="step-output token-output" id="token-output">
+                <span class="empty-hint">Words will appear here</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pipeline-step" data-step="types">
+            <div class="step-rail">
+              <span class="step-number">2</span>
+              <i></i>
+            </div>
+            <div class="step-card">
+              <div class="step-title">
+                <span class="step-icon types-icon" aria-hidden="true">Aa</span>
+                <div><h3>Find word types</h3><p>Discover each word’s job</p></div>
+                <span class="step-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="step-output type-output" id="type-output">
+                <span class="empty-hint">Word jobs will appear here</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pipeline-step" data-step="important">
+            <div class="step-rail">
+              <span class="step-number">3</span>
+              <i></i>
+            </div>
+            <div class="step-card">
+              <div class="step-title">
+                <span class="step-icon important-icon" aria-hidden="true">⌖</span>
+                <div><h3>Spot important words</h3><p>Find clues that carry meaning</p></div>
+                <span class="step-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="step-output important-output" id="important-output">
+                <span class="empty-hint">Important clues will glow here</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pipeline-step" data-step="intent">
+            <div class="step-rail">
+              <span class="step-number">4</span>
+              <i></i>
+            </div>
+            <div class="step-card">
+              <div class="step-title">
+                <span class="step-icon intent-icon" aria-hidden="true">◎</span>
+                <div><h3>Understand intent</h3><p>Guess what the speaker wants to do</p></div>
+                <span class="step-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="step-output single-output" id="intent-output">
+                <span class="empty-hint">The sentence’s purpose will appear here</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pipeline-step" data-step="feeling">
+            <div class="step-rail">
+              <span class="step-number">5</span>
+              <i></i>
+            </div>
+            <div class="step-card">
+              <div class="step-title">
+                <span class="step-icon feeling-icon" aria-hidden="true">☺</span>
+                <div><h3>Check feeling</h3><p>Look for the emotional tone</p></div>
+                <span class="step-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="step-output single-output" id="feeling-output">
+                <span class="empty-hint">The feeling will appear here</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pipeline-step" data-step="meaning">
+            <div class="step-rail">
+              <span class="step-number">6</span>
+            </div>
+            <div class="step-card final-card">
+              <div class="step-title">
+                <span class="step-icon meaning-icon" aria-hidden="true">✦</span>
+                <div><h3>Give meaning</h3><p>Join all the clues into one idea</p></div>
+                <span class="step-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="step-output meaning-output" id="meaning-output">
+                <span class="empty-hint">A simple meaning will appear here</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <aside class="results-panel panel" aria-labelledby="results-title">
+        <div class="results-header">
+          <span class="eyebrow"><span>03</span> AI notebook</span>
+          <h2 id="results-title">What AI understood</h2>
+          <p>A best guess made from patterns and clues—not magic!</p>
+        </div>
+
+        <div class="results-placeholder" id="results-placeholder">
+          <div class="notebook-orbit" aria-hidden="true">
+            <span>AI</span><i></i><i></i><i></i>
+          </div>
+          <h3>Waiting for a sentence</h3>
+          <p>Your AI notebook will fill up as the machine explores your words.</p>
+        </div>
+
+        <div class="notebook-safety" id="notebook-safety" role="status" hidden>
+          <div class="notebook-shield" aria-hidden="true">✓</div>
+          <span>Kid Safety Gate</span>
+          <h3>No analysis shown for safety.</h3>
+          <p>The sentence was stopped before the AI learning steps began.</p>
+          <small>Your typed sentence is not stored.</small>
+        </div>
+
+        <div class="results-content" id="results-content" hidden>
+          <article class="result-card">
+            <span class="result-symbol purple" aria-hidden="true">#</span>
+            <div><h3>Tokens</h3><div class="mini-chips" id="result-tokens"></div></div>
+          </article>
+          <article class="result-card">
+            <span class="result-symbol yellow" aria-hidden="true">✦</span>
+            <div><h3>Important words</h3><div class="mini-chips" id="result-important"></div></div>
+          </article>
+          <article class="result-card duo-card">
+            <div>
+              <span class="result-label">Main action</span>
+              <strong id="result-action">—</strong>
+            </div>
+            <div>
+              <span class="result-label">Feeling</span>
+              <strong id="result-feeling">—</strong>
+            </div>
+          </article>
+          <article class="result-card entity-card">
+            <span class="result-symbol blue" aria-hidden="true">⌖</span>
+            <div>
+              <h3>People · places · time · objects</h3>
+              <div class="entity-lines" id="result-entities"></div>
+            </div>
+          </article>
+          <article class="result-card intent-result">
+            <span class="result-symbol coral" aria-hidden="true">◎</span>
+            <div><span class="result-label">Intent</span><strong id="result-intent">—</strong></div>
+          </article>
+          <article class="meaning-card">
+            <span class="result-label">Simple meaning</span>
+            <p id="result-meaning">—</p>
+          </article>
+          <article class="ambiguity-card" id="result-ambiguity-card" hidden>
+            <span aria-hidden="true">↔</span>
+            <div>
+              <span class="result-label">Context clue</span>
+              <p id="result-ambiguity">—</p>
+            </div>
+          </article>
+          <article class="response-card">
+            <div class="bot-avatar" aria-hidden="true"><i></i><span>◡</span></div>
+            <div>
+              <span class="result-label">AI response</span>
+              <p id="result-response">—</p>
+            </div>
+          </article>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <p><span>Think like an AI:</span> split words → spot clues → make a careful guess</p>
+      <p>Built for curious minds in Class 5–8</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
